@@ -1,0 +1,619 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #2c3e50;
+    background-color: #f9f9f9;
+}
+
+.konteiner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+p { margin-bottom: 1rem; }
+
+a { text-decoration: none; color: inherit; }
+
+ul { list-style: none; }
+
+/* Кнопки */
+.knopka {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.knopka-osnovnaya {
+    background-color: #3498db;
+    color: white;
+}
+
+.knopka-osnovnaya:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.knopka-vhod {
+    background-color: transparent;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+}
+
+.knopka-vhod:hover {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.knopka-registratsiya {
+    background-color: #3498db;
+    color: white;
+}
+
+.knopka-registratsiya:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Шапка */
+.shapka {
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.shapka.skrytaya {
+    transform: translateY(-100%);
+}
+
+.soderzhanie-shapki {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 1.8rem;
+}
+
+.navigatsiya-menyu {
+    display: flex;
+    align-items: center;
+}
+
+.spisok-navigatsii {
+    display: flex;
+    margin-right: 30px;
+}
+
+.spisok-navigatsii li {
+    margin-left: 25px;
+}
+
+.spisok-navigatsii a {
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    color: #2c3e50;
+}
+
+.spisok-navigatsii a:hover {
+    color: #3498db;
+}
+
+.spisok-navigatsii a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #3498db;
+    transition: all 0.3s ease;
+}
+
+.spisok-navigatsii a:hover::after {
+    width: 100%;
+}
+
+.knopki-avtorizatsii {
+    display: flex;
+    gap: 10px;
+}
+
+.burger-menyu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+/* Мобильное меню */
+.mobilnoe-menyu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1100;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.mobilnoe-menyu.aktivnoe {
+    right: 0;
+}
+
+.zagolovok-mobilnogo-menyu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.zakryt-menyu {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.spisok-mobilnoj-navigatsii li {
+    margin-bottom: 15px;
+}
+
+.spisok-mobilnoj-navigatsii a {
+    display: block;
+    padding: 10px 0;
+    font-weight: 500;
+    border-bottom: 1px solid #f0f0f0;
+    color: #2c3e50;
+}
+
+.mobilnye-knopki-avtorizatsii {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Главный баннер/слайдер */
+.glavnyj-banner {
+    height: 70vh;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 70px;
+}
+
+.slajder-bannera {
+    height: 100%;
+    position: relative;
+}
+
+.slajd {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-size: cover;
+    background-position: center;
+}
+
+.slajd:nth-child(1) {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+}
+
+.slajd:nth-child(2) {
+    background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(52, 152, 219, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+}
+
+.slajd:nth-child(3) {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+}
+
+.slajd.aktivnyj {
+    opacity: 1;
+}
+
+.soderzhanie-slajda {
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.soderzhanie-slajda h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.soderzhanie-slajda p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.upravlenie-slajderom {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.knopka-slajdera {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.knopka-slajdera:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.tochki-slajdera {
+    display: flex;
+    gap: 10px;
+}
+
+.tochka {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tochka.aktivnaya {
+    background-color: white;
+    transform: scale(1.2);
+}
+
+/* Форма поиска */
+.sektsiya-poiska {
+    padding: 60px 0;
+    background-color: white;
+}
+
+.blok-poiska {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.blok-poiska h2 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+}
+
+.blok-poiska p {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.forma-poiska {
+    background-color: #ecf0f1;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.gruppa-polej-poiska {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pole-poiska {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.kategoriya-poiska {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 1rem;
+}
+
+.knopka-poiska {
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Основной контент */
+.osnovnoj-kontent {
+    padding: 60px 0;
+}
+
+.sektsiya-o-nas, .sektsiya-uslugi {
+    margin-bottom: 60px;
+}
+
+.sektsiya-o-nas h2, .sektsiya-uslugi h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.sektsiya-o-nas p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    color: #777;
+}
+
+.osobennosti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.kartochka-osobennosti {
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.kartochka-osobennosti:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ikonka-osobennosti {
+    width: 70px;
+    height: 70px;
+    background-color: #ecf0f1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: #3498db;
+}
+
+.kartochka-osobennosti h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.setka-uslug {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.kartochka-uslugi {
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid #3498db;
+}
+
+.kartochka-uslugi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.kartochka-uslugi h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Футер */
+.futer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.soderzhanie-futera {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.informatsiya-futera p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 15px;
+}
+
+.kontakty-futera h3, .sotsialnye-seti-futera h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.spisok-kontaktov li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.spisok-kontaktov i {
+    margin-right: 10px;
+    color: #3498db;
+}
+
+.ikonki-sotsialnyh-setej {
+    display: flex;
+    gap: 15px;
+}
+
+.ikonki-sotsialnyh-setej a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.ikonki-sotsialnyh-setej a:hover {
+    background-color: #3498db;
+    transform: translateY(-3px);
+}
+
+.niz-futera {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .soderzhanie-slajda h1 {
+        font-size: 2.5rem;
+    }
+    
+    .gruppa-polej-poiska {
+        flex-direction: column;
+    }
+    
+    .pole-poiska, .kategoriya-poiska, .knopka-poiska {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .navigatsiya-menyu {
+        display: none;
+    }
+    
+    .burger-menyu {
+        display: block;
+    }
+    
+    .glavnyj-banner {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .soderzhanie-slajda h1 {
+        font-size: 2rem;
+    }
+    
+    .soderzhanie-slajda p {
+        font-size: 1.1rem;
+    }
+    
+    .osobennosti, .setka-uslug {
+        grid-template-columns: 1fr;
+    }
+    
+    .soderzhanie-futera {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .soderzhanie-shapki {
+        padding: 10px 0;
+    }
+    
+    .glavnyj-banner {
+        height: 50vh;
+        min-height: 350px;
+        margin-top: 60px;
+    }
+    
+    .soderzhanie-slajda h1 {
+        font-size: 1.8rem;
+    }
+    
+    .blok-poiska h2 {
+        font-size: 1.8rem;
+    }
+    
+    .sektsiya-o-nas h2, .sektsiya-uslugi h2 {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Организация - Главная</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="shapka">
+        <div class="konteiner">
+            <div class="soderzhanie-shapki">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <span>Организация</span>
+                </div>
+                
+                <nav class="navigatsiya-menyu">
+                    <ul class="spisok-navigatsii">
+                        <li><a href="#glavnaya">Главная</a></li>
+                        <li><a href="#o-nas">О нас</a></li>
+                        <li><a href="#uslugi">Услуги</a></li>
+                        <li><a href="#kontakty">Контакты</a></li>
+                    </ul>
+                    
+                    <div class="knopki-avtorizatsii">
+                        <button class="knopka knopka-vhod">Вход</button>
+                        <button class="knopka knopka-registratsiya">Регистрация</button>
+                    </div>
+                </nav>
+                
+                <button class="burger-menyu" id="knopkaBurger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobilnoe-menyu" id="mobilnoeMenyu">
+        <div class="zagolovok-mobilnogo-menyu">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                <span>Организация</span>
+            </div>
+            <button class="zakryt-menyu" onclick="zakrytMobilnoeMenyu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="spisok-mobilnoj-navigatsii">
+            <li><a href="#glavnaya" onclick="zakrytMobilnoeMenyu()">Главная</a></li>
+            <li><a href="#o-nas" onclick="zakrytMobilnoeMenyu()">О нас</a></li>
+            <li><a href="#uslugi" onclick="zakrytMobilnoeMenyu()">Услуги</a></li>
+            <li><a href="#kontakty" onclick="zakrytMobilnoeMenyu()">Контакты</a></li>
+        </ul>
+        
+        <div class="mobilnye-knopki-avtorizatsii">
+            <button class="knopka knopka-vhod">Вход</button>
+            <button class="knopka knopka-registratsiya">Регистрация</button>
+        </div>
+    </div>
+
+
+    <section class="glavnyj-banner" id="glavnaya">
+        <div class="slajder-bannera">
+            <div class="slajd aktivnyj">
+                <div class="soderzhanie-slajda">
+                    <h1>Добро пожаловать в нашу организацию</h1>
+                    <p>Мы предоставляем лучшие услуги для наших клиентов с 2010 года</p>
+                    <button class="knopka knopka-osnovnaya">Узнать больше</button>
+                </div>
+            </div>
+            <div class="slajd">
+                <div class="soderzhanie-slajda">
+                    <h1>Инновационные решения</h1>
+                    <p>Современный подход к решению ваших задач</p>
+                    <button class="knopka knopka-osnovnaya">Наши услуги</button>
+                </div>
+            </div>
+            <div class="slajd">
+                <div class="soderzhanie-slajda">
+                    <h1>Профессиональная команда</h1>
+                    <p>Опытные специалисты готовы помочь вам</p>
+                    <button class="knopka knopka-osnovnaya">Связаться с нами</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="upravlenie-slajderom">
+            <button class="knopka-slajdera predydushchij" onclick="predydushchijSlajd()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="tochki-slajdera">
+                <span class="tochka aktivnaya" onclick="perejtiKSlajdu(0)"></span>
+                <span class="tochka" onclick="perejtiKSlajdu(1)"></span>
+                <span class="tochka" onclick="perejtiKSlajdu(2)"></span>
+            </div>
+            <button class="knopka-slajdera sleduyushchij" onclick="sleduyushchijSlajd()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <section class="sektsiya-poiska">
+        <div class="konteiner">
+            <div class="blok-poiska">
+                <h2>Найдите то, что вам нужно</h2>
+                <p>Воспользуйтесь нашей поисковой системой</p>
+                
+                <form class="forma-poiska">
+                    <div class="gruppa-polej-poiska">
+                        <input type="text" placeholder="Введите запрос для поиска..." class="pole-poiska">
+                        <select class="kategoriya-poiska">
+                            <option value="all">Все категории</option>
+                            <option value="services">Услуги</option>
+                            <option value="products">Продукты</option>
+                            <option value="info">Информация</option>
+                        </select>
+                        <button type="submit" class="knopka knopka-osnovnaya knopka-poiska">
+                            <i class="fas fa-search"></i> Найти
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <main class="osnovnoj-kontent">
+        <div class="konteiner">
+            <section class="sektsiya-o-nas" id="o-nas">
+                <h2>О нашей организации</h2>
+                <p></p>
+                
+                <div class="osobennosti">
+                    <div class="kartochka-osobennosti">
+                        <div class="ikonka-osobennosti">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    
+                    <div class="kartochka-osobennosti">
+                        <div class="ikonka-osobennosti">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    
+                    <div class="kartochka-osobennosti">
+                        <div class="ikonka-osobennosti">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="sektsiya-uslugi" id="uslugi">
+                <h2>Наши услуги</h2>
+                <div class="setka-uslug">
+                    <div class="kartochka-uslugi">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    
+                    <div class="kartochka-uslugi">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    
+                    <div class="kartochka-uslugi">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    
+                    <div class="kartochka-uslugi">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+    <footer class="futer" id="kontakty">
+        <div class="konteiner">
+            <div class="soderzhanie-futera">
+                <div class="informatsiya-futera">
+                    <div class="logo">
+                        <i class="fas fa-building"></i>
+                        <span>Организация</span>
+                    </div>
+                    <p></p>
+                </div>
+                
+                <div class="kontakty-futera">
+                    <h3>Контакты</h3>
+                    <ul class="spisok-kontaktov">
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Примерная, д. 10</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@organization.ru</li>
+                    </ul>
+                </div>
+                
+                <div class="sotsialnye-seti-futera">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="ikonki-sotsialnyh-setej">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="niz-futera">
+                <p>&copy; 2023 Организация. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ПЕРЕМЕННЫЕ ДЛЯ СЛАЙДЕРА
+        let tekushchijSlajd = 0;
+        const slajdy = document.querySelectorAll('.slajd');
+        const tochki = document.querySelectorAll('.tochka');
+        
+        // ПЕРЕМЕННЫЕ ДЛЯ ШАПКИ
+        let poslednijScrollTop = 0;
+        const shapka = document.querySelector('.shapka');
+        
+        // ФУНКЦИИ ДЛЯ СЛАЙДЕРА
+        function perejtiKSlajdu(indeksSlajda) {
+            // Скрываем все слайды
+            slajdy.forEach(slajd => {
+                slajd.classList.remove('aktivnyj');
+            });
+            
+            // Показываем нужный слайд
+            slajdy[indeksSlajda].classList.add('aktivnyj');
+            tochki[indeksSlajda].classList.add('aktivnaya');
+            tekushchijSlajd = indeksSlajda;
+        }
+        
+        function sleduyushchijSlajd() {
+            let sleduyushchijIndeks = tekushchijSlajd + 1;
+            if (sleduyushchijIndeks >= slajdy.length) {
+                sleduyushchijIndeks = 0;
+            }
+            perejtiKSlajdu(sleduyushchijIndeks);
+        }
+        
+        function predydushchijSlajd() {
+            let predydushchijIndeks = tekushchijSlajd - 1;
+            if (predydushchijIndeks < 0) {
+                predydushchijIndeks = slajdy.length - 1;
+            }
+            perejtiKSlajdu(predydushchijIndeks);
+        }
+
+        
+        // ФУНКЦИИ ДЛЯ МОБИЛЬНОГО МЕНЮ
+        function otkrytMobilnoeMenyu() {
+            document.getElementById('mobilnoeMenyu').classList.add('aktivnoe');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function zakrytMobilnoeMenyu() {
+            document.getElementById('mobilnoeMenyu').classList.remove('aktivnoe');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Назначаем обработчики для бургер-меню
+        document.getElementById('knopkaBurger').onclick = otkrytMobilnoeMenyu;
+        
+
+        
+        // Скрытие шапки при скролле
+        window.addEventListener('scroll', function() {
+            const tekushchijScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (tekushchijScrollTop > poslednijScrollTop && tekushchijScrollTop > 100) {
+                // Скролл вниз
+                shapka.classList.add('skrytaya');
+            } else {
+                // Скролл вверх
+                shapka.classList.remove('skrytaya');
+            }
+            
+            poslednijScrollTop = tekushchijScrollTop;
+        });
+    </script>
+</body>
+</html>
